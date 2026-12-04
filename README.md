@@ -1,37 +1,46 @@
 # ousif-sim-bridge
 
-> OUSIF Simulation Bridge - connects simulated UAVs, UGVs, robots and USVs to the OUSIF connector hub for hardware-in-the-loop and scenario testing.
+> OUSIF 仿真桥：模拟设备代理与协议联调支撑。
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## About OUSIF
+## 关于 OUSIF
 
-OUSIF (Open Unmanned Systems Interconnection Framework) is an open interconnection standard and connector hub for UAVs, UGVs, robots, USVs and urban infrastructure. Triple-helix model: standards organization + open-source community + commercial ecosystem.
+OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
 
-- International main site (GitHub): https://github.com/OUSIF-ose
-- China mirror (Gitee): https://gitee.com/calvinusys
+- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/calvinusys
+- 运行参考站点：https://152.136.39.242/ousif/
+- 交流与调研演示：http://43.136.64.97/
 
-> Repositories are hosted under the `OUSIF-ose` organization. Gitee mirrors remain under `calvinusys` pending a Gitee organization.
+## 本仓库定位
 
-## Role in the project group
-
-| Item | Value |
+| 项目 | 内容 |
 |---|---|
-| Layer | Simulation integration |
-| Language | Go / Python |
-| Owner SIG | Simulation SIG |
-| License | Apache-2.0 |
+| 层级 | 仿真 / 联调支撑 |
+| 责任 SIG | Adapter SIG |
+| 许可 | Apache-2.0 |
+| 成熟度 | 模拟代理已实现；真实设备仍需验证 |
 
-## Contents
+## 与站点模拟能力的对应
 
-- Simulator-side adapters and state synchronization
-- Scenario replay and sensor-stream injection
-- Conformance hooks shared with `ousif-conformance-suite`
+站点设备详情可「启动模拟代理」，状态将在心跳超时后更新；联调空间只允许模拟设备。运行总览分别统计真实与模拟设备：
 
-## Contributing
+- 模拟设备用于协议联调，不参与真实控制授权
+- 真实设备需补充接口、固件、能力及安全验证证据后方可参与受控调度
+- 模拟设备可填写形如 `DEMO-UAV-001` 的厂家 SN，编码为测试编码，尚未取得正式赋码
 
-Contributions follow the CLA/DCO dual-track agreement. Adapter changes must keep the OUSIF message format unchanged and pass the shared conformance suite.
+## 接入通道
 
-## License
+站点提供 HTTP JSON、MQTT 5.0 / TLS 与 Modbus TCP 只读桥三种可运行桥接脚本；WebSocket 设备通道为 `wss://<host>/ousif/device-channel?id=<device_id>`，令牌通过请求头传递，不放入 URL。所有通道复用持久化的幂等与命令状态机。
 
-Apache License 2.0. See [LICENSE](LICENSE).
+## 边界
+
+设备代理需实现自己的本地联锁与过期、租约校验。本仓库不提供厂商控制代码，也不代表任何厂商型号的原生兼容认证。
+
+## 参与共建
+
+CLA/DCO 双轨；工具包与共建任务见 https://152.136.39.242/ousif/ousif-adapter-kit.zip 和 https://152.136.39.242/ousif/#adapters 。GitHub/Gitee 通过镜像工作流对齐。
+
+## 许可
+
+Apache-2.0，见 [LICENSE](LICENSE)。
