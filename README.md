@@ -44,3 +44,20 @@ CLA/DCO 双轨；工具包与共建任务见 https://github.com/OUSIF-ose/ousif-
 ## 许可
 
 Apache-2.0，见 [LICENSE](LICENSE)。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF simulation bridge: simulated device agents and protocol integration support.
+
+**Current state:** simulated agents are implemented; real devices still require verification. The site can start a simulated agent and updates its state on heartbeat timeout; the integration space accepts simulated devices only, and runtime overview counts real and simulated devices separately.
+**Channels:** HTTP JSON, MQTT 5.0/TLS and read-only Modbus TCP bridges are runnable. The WebSocket device channel is `wss://<host>/ousif/device-channel?id=<device_id>`; tokens are passed in headers, not URLs. All channels share persisted idempotency and the command state machine.
+**Boundaries:** device agents must implement their own local interlocks, expiry and lease validation. This repository provides no vendor control code and implies no native compatibility certification. Simulated device codes such as `DEMO-UAV-001` are test codes without formal assignment.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
